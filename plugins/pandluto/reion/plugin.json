@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/reion",
+  "display_name": "REION · 国际主义网格与酸性排版",
+  "category": "风格套装 · 酸性编辑设计",
+  "legacy_ids": [
+    "reion"
+  ],
+  "version": "0.2.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "docs": "USAGE.md",
+  "capabilities": [
+    {
+      "id": "acid_star_layer",
+      "name": "凹面四角星",
+      "type": "layer",
+      "summary": "从中心点和尺寸构造四角星，可沿切线画出十字线。",
+      "keywords": [
+        "酸性星形",
+        "切线",
+        "acid star",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer",
+      "example": "example.py"
+    },
+    {
+      "id": "petal_cross_layer",
+      "name": "花瓣十字",
+      "type": "layer",
+      "summary": "用四枚纺锤花瓣围绕带尖角的星芯。",
+      "keywords": [
+        "花瓣",
+        "十字",
+        "petal",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "nebula_plate_layer",
+      "name": "程序化星云",
+      "type": "layer",
+      "summary": "按种子合成半透明星云与星尘，可烘到指定纸色。",
+      "keywords": [
+        "星云",
+        "星尘",
+        "nebula",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "editorial_chapter_card",
+      "name": "双语章节卡",
+      "type": "layer",
+      "summary": "中英文标题与淡水印叠印，条码沿两条轴线擦入。",
+      "keywords": [
+        "章节卡",
+        "条码",
+        "chapter",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "perspective_code_wall",
+      "name": "透视代码墙",
+      "type": "layer",
+      "summary": "用四角定位和横向渐隐呈现等宽代码块。",
+      "keywords": [
+        "代码墙",
+        "透视",
+        "corner pin",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "cv_callout_cluster",
+      "name": "错峰标注框",
+      "type": "layer",
+      "summary": "按像素或归一化坐标排布检测框和角落标签。",
+      "keywords": [
+        "标注",
+        "检测框",
+        "callout",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "telemetry_perimeter",
+      "name": "遥测边栏",
+      "type": "layer",
+      "summary": "画面三边排布状态文本与两条条码。",
+      "keywords": [
+        "遥测",
+        "边栏",
+        "telemetry",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    },
+    {
+      "id": "reion_motion_sequence",
+      "name": "再电离动效序列",
+      "type": "layer",
+      "summary": "组合章节卡、网格海报、玻璃色散、闪切和暗色扫描线。",
+      "keywords": [
+        "再电离",
+        "色散",
+        "photomosh",
+        "CRT",
+        "风格套装",
+        "REION",
+        "酸性设计",
+        "瑞士网格",
+        "acid editorial"
+      ],
+      "input": "scene",
+      "output": "layer"
+    }
+  ]
+}

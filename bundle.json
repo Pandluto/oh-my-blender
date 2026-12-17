@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/style-acid-editorial",
+  "version": "1.1.0",
+  "name": "风格套装 · 酸性编辑设计",
+  "summary": "用 REION 的国际主义网格、星云底图、双语章卡和 CRT 暗场组织整段视觉风格。",
+  "plugins": [
+    "pandluto/reion"
+  ],
+  "digests": {
+    "pandluto/reion": "sha256:376387b12b901cec3a682762b6396c2831edc0b689e6a52d85686eef29fcdb25"
+  }
+}
