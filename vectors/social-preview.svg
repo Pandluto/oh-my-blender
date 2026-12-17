@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" fill="none">
+  <rect width="1280" height="640" fill="#FAFAF8"/>
+  <!-- Ultra-subtle Swiss editorial grid frame -->
+  <rect x="28" y="28" width="1224" height="584" rx="28" stroke="#141416" stroke-opacity="0.08" stroke-width="2"/>
+  <line x1="470" y1="68" x2="470" y2="572" stroke="#141416" stroke-opacity="0.07" stroke-width="1.5"/>
+
+  <!-- Left: Big Iconic Play-Tetrahedron Mark -->
+  <g transform="translate(68, 134) scale(0.725)">
+    <rect x="24" y="24" width="464" height="464" rx="112" fill="#FAFAF8"/>
+    <rect x="25.5" y="25.5" width="461" height="461" rx="110.5" stroke="#141416" stroke-opacity="0.09" stroke-width="3"/>
+    <polygon points="124.0,114.0 394.0,256.0 208.0,256.0" fill="#141416" fill-opacity="0.018"/>
+    <path d="M 178.0 204 L 230.0 256 L 178.0 308" stroke="#94A3B8" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 211.0 204 L 263.0 256 L 211.0 308" stroke="#FAFAF8" stroke-width="39" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 211.0 204 L 263.0 256 L 211.0 308" stroke="#334155" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 244.0 204 L 296.0 256 L 244.0 308" stroke="#FAFAF8" stroke-width="39" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 244.0 204 L 296.0 256 L 244.0 308" stroke="#111113" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="124.0,114.0 394.0,256.0 124.0,398.0" stroke="#27272A" stroke-opacity="0.88" stroke-width="4.2" stroke-linejoin="round"/>
+    <g stroke="#27272A" stroke-opacity="0.28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="124.0" y1="114.0" x2="208.0" y2="256.0"/>
+      <line x1="124.0" y1="398.0" x2="208.0" y2="256.0"/>
+      <line x1="208.0" y1="256.0" x2="394.0" y2="256.0"/>
+    </g>
+    <rect x="256" y="317" width="80" height="36" rx="18" fill="#FAFAF8"/>
+    <rect x="260" y="321" width="72" height="28" rx="14" fill="#FF4D1A"/>
+  </g>
+
+  <!-- Right: Clean Editorial Typography -->
+  <rect x="524" y="138" width="144" height="36" rx="18" fill="#FF4D1A" fill-opacity="0.11" stroke="#FF4D1A" stroke-opacity="0.38" stroke-width="1.5"/>
+  <text x="596" y="162" text-anchor="middle" fill="#DF3B0B" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700">
+    for Agent
+  </text>
+
+  <g transform="translate(519.2773 252) scale(0.0332 -0.0332)" aria-label="Oh My Blender"><path d="M792 -20Q591 -20 430.5 69Q270 158 176 329Q82 500 82 744Q82 990 176 1161Q270 1332 430.5 1421Q591 1510 792 1510Q992 1510 1152.5 1421Q1313 1332 1406.5 1161Q1500 990 1500 744Q1500 499 1406.5 328Q1313 157 1152.5 68.5Q992 -20 792 -20ZM792 290Q900 290 978 342Q1056 394 1098 495.5Q1140 597 1140 744Q1140 892 1098 994Q1056 1096 978 1148Q900 1200 792 1200Q683 1200 605 1147.5Q527 1095 485 993.5Q443 892 443 744Q443 597 485 496Q527 395 605 342.5Q683 290 792 290Z" fill="#111113" transform="translate(0 0)"/><path d="M464 638L464 0L115 0L115 1490L457 1490L457 836L435 836Q476 969 563.5 1050.5Q651 1132 799 1132Q916 1132 1003 1080Q1090 1028 1138 933Q1186 838 1186 712L1186 0L837 0L837 644Q837 738 789 791.5Q741 845 655 845Q599 845 555.5 820.5Q512 796 488 750Q464 704 464 638Z" fill="#111113" transform="translate(1517.464 0)"/><path d="M116 0L116 1490L666 1490L856 910Q872 857 892.5 769.5Q913 682 934 582Q955 482 972.5 389Q990 296 1001 229L934 229Q945 295 962.5 388Q980 481 1000.5 581.5Q1021 682 1041.5 769Q1062 856 1078 910L1265 1490L1816 1490L1816 0L1461 0L1461 642Q1461 692 1463 770.5Q1465 849 1467.5 941Q1470 1033 1472.5 1126.5Q1475 1220 1475 1301L1496 1301Q1478 1212 1454.5 1117Q1431 1022 1407.5 932Q1384 842 1362.5 767Q1341 692 1326 642L1114 0L819 0L604 642Q589 691 567 766Q545 841 521 931Q497 1021 473 1116Q449 1211 429 1301L455 1301Q456 1222 458 1129Q460 1036 462.5 943Q465 850 467.5 771.5Q470 693 470 642L470 0Z" fill="#111113" transform="translate(3135.392 0)"/><path d="M112 -392L190 -137L234 -149Q297 -165 344.5 -158Q392 -151 417.5 -123Q443 -95 440 -49L439 -2L22 1118L390 1118L557 571Q591 459 610.5 346Q630 233 657 103L585 103Q612 233 639 347Q666 461 701 571L880 1118L1244 1118L775 -118Q741 -208 686 -277.5Q631 -347 545.5 -386.5Q460 -426 334 -426Q270 -426 210.5 -416.5Q151 -407 112 -392Z" fill="#111113" transform="translate(5027.0565 0)"/><path d="M116 0L116 1490L734 1490Q900 1490 1013 1442Q1126 1394 1182.5 1309.5Q1239 1225 1239 1112Q1239 1027 1203.5 960.5Q1168 894 1105.5 850.5Q1043 807 962 790L962 774Q1051 771 1127.5 726.5Q1204 682 1250.5 603Q1297 524 1297 416Q1297 296 1236.5 202Q1176 108 1061 54Q946 0 780 0ZM469 285L697 285Q816 285 872.5 330.5Q929 376 929 456Q929 514 902 557Q875 600 824.5 623.5Q774 647 704 647L469 647ZM469 876L674 876Q733 876 779.5 896Q826 916 852.5 953.5Q879 991 879 1045Q879 1120 825 1164Q771 1208 680 1208L469 1208Z" fill="#111113" transform="translate(6609.9845 0)"/><path d="M464 1490L464 0L115 0L115 1490Z" fill="#111113" transform="translate(7905.4485 0)"/><path d="M636 -21Q461 -21 334 48.5Q207 118 139.5 247Q72 376 72 555Q72 727 139.5 857Q207 987 331 1059.5Q455 1132 623 1132Q741 1132 839.5 1095Q938 1058 1010.5 985.5Q1083 913 1122.5 807Q1162 701 1162 562L1162 474L196 474L196 677L996 677L833 629Q833 707 809.5 763Q786 819 740 849Q694 879 626 879Q558 879 511 848.5Q464 818 439.5 763.5Q415 709 415 636L415 490Q415 404 443.5 346.5Q472 289 523 260.5Q574 232 642 232Q689 232 727.5 245Q766 258 793.5 284Q821 310 835 347L1146 296Q1118 200 1049.5 128.5Q981 57 876.5 18Q772 -21 636 -21Z" fill="#111113" transform="translate(8419.9125 0)"/><path d="M464 638L464 0L115 0L115 1118L443 1118L450 836L435 836Q476 969 563.5 1050.5Q651 1132 799 1132Q916 1132 1003 1080Q1090 1028 1138 933Q1186 838 1186 712L1186 0L837 0L837 644Q837 738 789 791.5Q741 845 655 845Q599 845 555.5 820.5Q512 796 488 750Q464 704 464 638Z" fill="#111113" transform="translate(9584.3765 0)"/><path d="M520 -16Q396 -16 294 48.5Q192 113 132 240.5Q72 368 72 558Q72 754 134.5 881.5Q197 1009 298.5 1070.5Q400 1132 517 1132Q606 1132 669 1101.5Q732 1071 772.5 1024Q813 977 834 926L842 926L842 1490L1190 1490L1190 0L846 0L846 181L834 181Q812 131 770.5 86Q729 41 667.5 12.5Q606 -16 520 -16ZM639 256Q705 256 752.5 293.5Q800 331 825 399Q850 467 850 558Q850 651 825 718.5Q800 786 752.5 822.5Q705 859 639 859Q572 859 525.5 821.5Q479 784 455 716.5Q431 649 431 558Q431 468 455 399.5Q479 331 525.5 293.5Q572 256 639 256Z" fill="#111113" transform="translate(10819.8405 0)"/><path d="M636 -21Q461 -21 334 48.5Q207 118 139.5 247Q72 376 72 555Q72 727 139.5 857Q207 987 331 1059.5Q455 1132 623 1132Q741 1132 839.5 1095Q938 1058 1010.5 985.5Q1083 913 1122.5 807Q1162 701 1162 562L1162 474L196 474L196 677L996 677L833 629Q833 707 809.5 763Q786 819 740 849Q694 879 626 879Q558 879 511 848.5Q464 818 439.5 763.5Q415 709 415 636L415 490Q415 404 443.5 346.5Q472 289 523 260.5Q574 232 642 232Q689 232 727.5 245Q766 258 793.5 284Q821 310 835 347L1146 296Q1118 200 1049.5 128.5Q981 57 876.5 18Q772 -21 636 -21Z" fill="#111113" transform="translate(12060.3045 0)"/><path d="M115 0L115 1118L454 1118L454 914L466 914Q496 1025 565.5 1078.5Q635 1132 727 1132Q751 1132 777.5 1129Q804 1126 826 1120L826 816Q801 825 760.5 829.5Q720 834 688 834Q624 834 573 805.5Q522 777 493 727Q464 677 464 610L464 0Z" fill="#111113" transform="translate(13224.7685 0)"/></g>
+
+  <text x="524" y="316" fill="#3F3F46" font-family="Inter, Segoe UI, -apple-system, sans-serif" font-size="25" font-weight="500">
+    Agent-driven 2D &amp; 3D motion framework for Blender.
+  </text>
+  <text x="524" y="354" fill="#71717A" font-family="Inter, Segoe UI, -apple-system, sans-serif" font-size="20" font-weight="400">
+    Editable .blend output · CLI &amp; MCP server for Codex &amp; Claude Code.
+  </text>
+
+  <!-- Hard Engineering Proof Pills -->
+  <g transform="translate(524, 418)">
+    <rect x="0" y="0" width="206" height="58" rx="14" fill="#111113"/>
+    <text x="20" y="26" fill="#94A3B8" font-family="Consolas, monospace" font-size="12" font-weight="600">REMOTION PORT MAE</text>
+    <text x="20" y="47" fill="#FAFAF8" font-family="Consolas, monospace" font-size="18" font-weight="700">0.24 / 255</text>
+
+    <rect x="222" y="0" width="214" height="58" rx="14" fill="#F1F1EE" stroke="#141416" stroke-opacity="0.10" stroke-width="1.5"/>
+    <text x="242" y="26" fill="#71717A" font-family="Consolas, monospace" font-size="12" font-weight="600">PIXEL VERIFICATION</text>
+    <text x="242" y="47" fill="#111113" font-family="Consolas, monospace" font-size="18" font-weight="700">62 Test Suites</text>
+
+    <rect x="452" y="0" width="218" height="58" rx="14" fill="#F1F1EE" stroke="#141416" stroke-opacity="0.10" stroke-width="1.5"/>
+    <text x="472" y="26" fill="#71717A" font-family="Consolas, monospace" font-size="12" font-weight="600">RUNTIME</text>
+    <text x="472" y="47" fill="#FF4D1A" font-family="Consolas, monospace" font-size="18" font-weight="700">Blender 5.3</text>
+  </g>
+
+  <text x="524" y="544" fill="#71717A" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="600">
+    244 FX translations  /  CLI &amp; MCP  /  GPL-3.0-or-later
+  </text>
+</svg>
