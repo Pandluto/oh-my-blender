@@ -36,11 +36,11 @@
 
 ---
 
-> **Oh My Blender** is the unified successor to [Pandluto/blender-2d-kits](https://github.com/Pandluto/blender-2d-kits) (archived) and its beta channel, combining the verified `blender2dkits` Python core, CLI, MCP server, and optional channel packs into one agent-driven 2D & 3D workflow framework for Blender. Independent open-source project; not affiliated with or endorsed by the Blender Foundation. Blender is a registered trademark of the Blender Foundation.
+> **Oh My Blender** is an agent-driven 2D & 3D motion framework for Blender, unifying the verified `blender2dkits` Python core, CLI, MCP server, and optional channel packs in one repository. Independent open-source project; not affiliated with or endorsed by the Blender Foundation. Blender is a registered trademark of the Blender Foundation.
 
 ## Install for Codex or Claude Code
 
-Use Blender 2D Kits from any project. Install Git, Node.js 18+ and Python 3.13+, then run **one** of the following blocks in a terminal. No separate clone or MCP configuration is needed. Blender 5.3 is needed for scene work.
+Use Oh My Blender from any project. Install Git, Node.js 18+ and Python 3.13+, then run **one** of the following blocks in a terminal. No separate clone or MCP configuration is needed. Blender 5.3 is needed for scene work.
 
 **Codex**
 
@@ -71,10 +71,11 @@ You should see `compute.evaluate(fn, rgba, params, *, frame, frame_start, fps, p
 | Change a layer’s appearance | [2D effects](src/effects_2d) · [Paper and ink](docs/channels.md#2d-effects) |
 | Build an overlay or light a set | [UI and HUD](docs/channels.md#ui-hud) · [Scene lighting](docs/channels.md#scene-lighting) |
 | Apply a complete art direction or study a reference | [REION](docs/channels.md#style-acid-editorial) · [All These Nights breakdown](docs/studies/all-these-nights.md) |
+| Drive a 2D character from monocular video | [Monocular mocap research & verification guide](docs/studies/monocular-mocap.md) (study doc only) |
 
 [Source map](src/README.md) · [Runnable examples](examples/README.md) · [Optional packs and migration](docs/channels.md)
 
-## Why `blender2dkits`?
+## Why Oh My Blender?
 
 Design a shot in Python, render selected frames in headless Blender, and hand an editable `.blend` to a designer. The kit handles layers, timing and rendering. An agent can [try an original NumPy algorithm](docs/reference/procedural/compute.md), [find a reusable capability](docs/reference/extensions/discovery.md) or combine both. After review, the author decides what to [share as an offline plugin](docs/packages.md).
 
@@ -143,7 +144,7 @@ core.gradient_layer(
     endpoints=(0, 0, 1920, 1080), z=1,
 )
 title = text.text_layer(
-    "title", "BLENDER 2D KITS",
+    "title", "OH MY BLENDER",
     font="Segoe UI Bold", size_px=96, x=960, y=540,
     color="#F8FAFC", anchor="ink-center", z=10,
     effects=[fx.drop_shadow(dx=0, dy=8, blur=12, color="#00000088")],

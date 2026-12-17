@@ -38,7 +38,7 @@
 
 ---
 
-> **Oh My Blender** 由原 [Pandluto/blender-2d-kits](https://github.com/Pandluto/blender-2d-kits)（已归档）与内测仓合并升级而来，统一收录核心引擎（底层 Python 包兼容 `blender2dkits`，内置 CLI 与 MCP 服务）及全部可选频道扩展包，面向 2D + 3D 的 Agent 驱动 Blender 创作框架。本项目为独立开源项目，与 Blender Foundation 无隶属或背书关系。
+> **Oh My Blender** 是面向 2D + 3D 创作的 Agent 驱动 Blender 框架，统一收录经过验证的核心引擎（底层 Python 包名兼容 `blender2dkits`，内置 CLI 与 MCP 服务）及全部可选频道扩展包。本项目为独立开源项目，与 Blender Foundation 无隶属或背书关系。
 
 ## 安装到 Codex 或 Claude Code
 
@@ -73,6 +73,7 @@ claude plugin install oh-my-blender@oh-my-blender
 | 给画面加纸张、渗墨或发光 | [2D 图像特效](src/effects_2d) · [纸张与墨迹](docs/channels.md#2d-effects) |
 | 画仪表、扫描窗或搭摄影棚 | [界面与 HUD](docs/channels.md#ui-hud) · [场景与布光](docs/channels.md#scene-lighting) |
 | 找完整风格或学习原片 | [REION 风格套装](docs/channels.md#style-acid-editorial) · [《All These Nights》逐镜拆解](docs/studies/all-these-nights.md) |
+| 用单目视频动作驱动 2D 角色 | [单目动捕研究与验证指南](docs/studies/monocular-mocap.md)（纯文档调研，不含动捕代码） |
 
 [全部源码目录](src/README.md) · [示例脚本](examples/README.md) · [频道选用与旧包迁移](docs/channels.md) · [按任务查文档](docs/README.md)
 
@@ -145,7 +146,7 @@ core.gradient_layer(
     endpoints=(0, 0, 1920, 1080), z=1,
 )
 title = text.text_layer(
-    "title", "BLENDER 2D KITS",
+    "title", "OH MY BLENDER",
     font="Segoe UI Bold", size_px=96, x=960, y=540,
     color="#F8FAFC", anchor="ink-center", z=10,
     effects=[fx.drop_shadow(dx=0, dy=8, blur=12, color="#00000088")],
