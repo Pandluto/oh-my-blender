@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/ui-hud",
+  "version": "1.1.0",
+  "name": "界面与 HUD",
+  "summary": "给画面叠加仪表刻度、数据条和局部扫描视图。",
+  "plugins": [
+    "pandluto/analytical-grid",
+    "pandluto/industrial-slice",
+    "pandluto/inspection-boxes"
+  ],
+  "digests": {
+    "pandluto/analytical-grid": "sha256:be3ad5ebf267a6f5d2277a10400a5701dba144841e2f461f3a46ba4461beee10",
+    "pandluto/industrial-slice": "sha256:1ecb2add51f0483b0e5afd93c3480aa4eaa4879840f1f8256bedf69e335eb97f",
+    "pandluto/inspection-boxes": "sha256:7b8985d186feb452018a49669a8dc45bc240caf57337e04a871053a0acc74ef4"
+  }
+}

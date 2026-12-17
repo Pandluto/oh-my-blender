@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/inspection-boxes",
+  "display_name": "局部扫描观察窗",
+  "category": "界面与 HUD",
+  "legacy_ids": [
+    "inspection_boxes"
+  ],
+  "version": "1.1.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "capabilities": [
+    {
+      "id": "compose_inspection_boxes",
+      "name": "叠放局部观察窗",
+      "type": "layer",
+      "summary": "在画面局部切换线框、热成像和扫描视图。",
+      "keywords": [
+        "多通道观察窗",
+        "inspection_boxes",
+        "HUD",
+        "UI",
+        "FUI",
+        "界面",
+        "前端图形"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "example": "example.py"
+    },
+    {
+      "id": "ensure_info_pass_material",
+      "name": "信息通道材质",
+      "type": "layer",
+      "summary": "在画面局部切换线框、热成像和扫描视图。",
+      "keywords": [
+        "多通道观察窗",
+        "inspection_boxes",
+        "HUD",
+        "UI",
+        "FUI",
+        "界面",
+        "前端图形"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "ensure_detail_pass_material",
+      "name": "细节通道材质",
+      "type": "layer",
+      "summary": "在画面局部切换线框、热成像和扫描视图。",
+      "keywords": [
+        "多通道观察窗",
+        "inspection_boxes",
+        "HUD",
+        "UI",
+        "FUI",
+        "界面",
+        "前端图形"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    }
+  ],
+  "docs": "USAGE.md"
+}
