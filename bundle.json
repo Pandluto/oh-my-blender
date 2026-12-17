@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/titles",
+  "version": "1.0.1",
+  "name": "海报与片头动效",
+  "summary": "先搭光谱棚景，再做双语章卡、揭字和转场。",
+  "plugins": [
+    "pandluto/chromatic-studio",
+    "pandluto/reion",
+    "pandluto/editorial-motion"
+  ],
+  "digests": {
+    "pandluto/chromatic-studio": "sha256:ffb0baa6cadf65970f5d7f5aa9fd8ff46d43e91c936f3511e6918f6f1798343a",
+    "pandluto/reion": "sha256:bd0b811885872300ccf006996136fce3d2b0256cafe515aa2da961b7cc58c05a",
+    "pandluto/editorial-motion": "sha256:8fb2a7d5c3d41bc14d4c8323b84400334d95176aec3a333e2d0480e3773f06e5"
+  }
+}

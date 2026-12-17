@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/editorial-motion",
+  "display_name": "动态编排",
+  "category": "海报与片头动效",
+  "legacy_ids": [
+    "editorial_motion"
+  ],
+  "version": "0.1.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "docs": "USAGE.md",
+  "capabilities": [
+    {
+      "id": "reveal_word",
+      "name": "单词擦入",
+      "type": "technique",
+      "summary": "用随层移动的矩形遮罩，从指定边缘逐帧揭示字标。",
+      "keywords": [
+        "文字入场",
+        "标题擦入",
+        "reveal word",
+        "wipe"
+      ],
+      "input": "图层、矩形、首末帧，可选方向和缓动曲线",
+      "output": "已设置关键帧的矩形遮罩",
+      "runtime": [
+        "blender"
+      ],
+      "time_base": "frame"
+    },
+    {
+      "id": "plan",
+      "name": "按帧拆解版式手法",
+      "type": "technique",
+      "summary": "按帧筛选镜头记录，保留对象和操作顺序，可替换为自己的配色。",
+      "keywords": [
+        "逐镜拆解",
+        "镜头规划",
+        "editorial motion"
+      ],
+      "input": "手法目录、时间线数据，可选帧号和色板",
+      "output": "手法、参数和对象绑定的列表",
+      "runtime": [
+        "python"
+      ],
+      "time_base": "frame"
+    },
+    {
+      "id": "resolve_ink",
+      "name": "按角色替换配色",
+      "type": "technique",
+      "summary": "把色名或多段色名映射到当前项目的色板。",
+      "keywords": [
+        "色板",
+        "配色映射",
+        "palette"
+      ],
+      "input": "原色标签和色板",
+      "output": "单色值或多色列表",
+      "runtime": [
+        "python"
+      ],
+      "example": "example.py"
+    }
+  ]
+}
