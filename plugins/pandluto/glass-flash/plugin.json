@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/glass-flash",
+  "display_name": "玻璃折射闪切",
+  "category": "镜头转场",
+  "legacy_ids": [
+    "glass_flash"
+  ],
+  "version": "1.0.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "docs": "USAGE.md",
+  "capabilities": [
+    {
+      "id": "ionization_transition",
+      "name": "玻璃折射闪切",
+      "type": "technique",
+      "summary": "A 镜头折射增强，切点前后短暂反相，B 镜头折射衰减。",
+      "keywords": [
+        "转场",
+        "闪切",
+        "切镜",
+        "transition",
+        "glass flash",
+        "折射",
+        "REION"
+      ],
+      "input": "前后两个图层、起始帧、时长、切点比例",
+      "output": "切点帧、结束帧及出入镜的特效控制柄",
+      "runtime": [
+        "bpy"
+      ],
+      "time_base": "frame",
+      "example": "example.py"
+    }
+  ]
+}

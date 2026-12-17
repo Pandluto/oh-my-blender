@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/transitions",
+  "version": "1.1.0",
+  "name": "镜头转场",
+  "summary": "把出镜与入镜的两个图层接在同一切点，用玻璃折射和短暂反相衔接。",
+  "plugins": [
+    "pandluto/glass-flash"
+  ],
+  "digests": {
+    "pandluto/glass-flash": "sha256:65bb8847a1847d514fd6b0983904ff209ef903bc40bc2a026269919ab68f9840"
+  }
+}
