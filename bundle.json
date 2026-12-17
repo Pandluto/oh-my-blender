@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/2d-motion",
+  "version": "1.1.0",
+  "name": "2D 动效",
+  "summary": "安排文字、图形的入场顺序和节奏，按帧拆解动态版式。",
+  "plugins": [
+    "pandluto/editorial-motion"
+  ],
+  "digests": {
+    "pandluto/editorial-motion": "sha256:008ab8eb40a3ad03ce24040456a8e97873e69b6dbbc310606ad7c78d0cf6d0ae"
+  }
+}
