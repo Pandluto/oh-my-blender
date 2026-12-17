@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/trace-paper",
+  "display_name": "硫酸纸与墨迹",
+  "category": "硫酸纸与墨迹",
+  "version": "1.0.1",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "docs": "README.md",
+  "legacy_ids": [
+    "tracefx"
+  ],
+  "capabilities": [
+    {
+      "id": "trace_paper",
+      "name": "硫酸纸",
+      "type": "effect",
+      "summary": "柔化纸后细节，独立调节纸色、不透明度、纤维和纸边。",
+      "keywords": [
+        "描图纸",
+        "半透明纸张",
+        "半透明",
+        "纸纤维",
+        "tracing paper",
+        "vellum"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "diffusion",
+        "paper_opacity",
+        "absorption",
+        "fiber_strength",
+        "fiber_scale",
+        "ripple_amount",
+        "ripple_scale",
+        "box_x",
+        "box_y",
+        "box_w",
+        "box_h",
+        "corner_radius",
+        "angle",
+        "edge_roughness",
+        "edge_scale",
+        "evolution",
+        "rim_width",
+        "rim_strength",
+        "shadow_opacity",
+        "shadow_blur",
+        "shadow_dx",
+        "shadow_dy"
+      ],
+      "preview": "preview.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "ink_bleed",
+      "name": "墨迹渗透",
+      "type": "effect",
+      "summary": "根据图层透明度扩散颜料，在笔画边缘留下积墨与纤维。",
+      "keywords": [
+        "渗墨",
+        "墨迹晕开",
+        "墨晕",
+        "ink bleed",
+        "wicking"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "bleed_radius",
+        "bleed_spread",
+        "bleed_opacity",
+        "ink_blur",
+        "edge_pooling",
+        "wicking",
+        "fiber_scale",
+        "fiber_breakup",
+        "seed",
+        "core_darken",
+        "pool_depth"
+      ],
+      "preview": "ink_bleed.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "ink_extract",
+      "name": "提取墨线",
+      "type": "effect",
+      "summary": "从亮纸或受光不均的扫描件提取带透明度的笔画。",
+      "keywords": [
+        "提线",
+        "去白底",
+        "手稿",
+        "ink extraction",
+        "line art"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "black_point",
+        "white_point",
+        "gamma",
+        "level",
+        "softness",
+        "line_sigma",
+        "line_low",
+        "line_high"
+      ],
+      "preview": "ink_extract.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "paper_edge",
+      "name": "毛边纸",
+      "type": "effect",
+      "summary": "在图层的透明边界生成不规则纸边、内沿反光和投影。",
+      "keywords": [
+        "纸边",
+        "纸张投影",
+        "撕纸",
+        "paper edge",
+        "deckle"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "roughness",
+        "scale",
+        "sharpness",
+        "evolution",
+        "rim_width",
+        "rim_strength",
+        "shadow_dx",
+        "shadow_dy",
+        "shadow_blur",
+        "shadow_opacity"
+      ],
+      "preview": "paper_edge.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "homogenize",
+      "name": "印刷调色",
+      "type": "effect",
+      "summary": "统一纸面明暗范围，叠加颗粒、暗角与锐化。",
+      "keywords": [
+        "统一质感",
+        "纸张颗粒",
+        "扫描",
+        "homogenize",
+        "print finish"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "black_lift",
+        "white_cap",
+        "contrast",
+        "grain_intensity",
+        "grain_size",
+        "soft_mix",
+        "soft_sigma",
+        "vignette",
+        "sharpen",
+        "vignette_radius",
+        "vignette_softness",
+        "grain_seed",
+        "sharpen_radius",
+        "sharpen_threshold"
+      ],
+      "preview": "homogenize.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "sheet_clip",
+      "name": "纸张裁切",
+      "type": "effect",
+      "summary": "按旋转矩形或贴图剪裁图层，允许水平镜像背面印记。",
+      "keywords": [
+        "纸张遮罩",
+        "背印",
+        "裁切",
+        "sheet clip",
+        "backprint"
+      ],
+      "input": "layer",
+      "output": "layer",
+      "keyable": [
+        "box_x",
+        "box_y",
+        "box_w",
+        "box_h",
+        "corner_radius",
+        "angle",
+        "edge_roughness",
+        "edge_scale",
+        "evolution"
+      ],
+      "preview": "sheet_clip.png",
+      "example": "examples/basic.py",
+      "runtime": [
+        "bpy"
+      ],
+      "preview_mode": "scene"
+    }
+  ]
+}

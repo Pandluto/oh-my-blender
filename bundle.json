@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/paper",
+  "version": "1.0.1",
+  "name": "硫酸纸与墨迹",
+  "summary": "柔化纸后图像，提取墨线，控制纸边与墨迹扩散。",
+  "plugins": [
+    "pandluto/trace-paper"
+  ],
+  "digests": {
+    "pandluto/trace-paper": "sha256:9a659259c6442c3ba23adc882ee638ad19ffc4463b79987cc048a37fbee1f86b"
+  }
+}
