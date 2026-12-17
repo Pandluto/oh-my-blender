@@ -1,0 +1,16 @@
+{
+  "name": "oh-my-blender",
+  "owner": {
+    "name": "Pandluto"
+  },
+  "metadata": {
+    "description": "Oh My Blender — local Agent tools for editable 2D & 3D animation in Blender."
+  },
+  "plugins": [
+    {
+      "name": "oh-my-blender",
+      "source": "./",
+      "description": "Oh My Blender: discover 2D/3D motion tools, inspect projects, and run local Blender scripts."
+    }
+  ]
+}

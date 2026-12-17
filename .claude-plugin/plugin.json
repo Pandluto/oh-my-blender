@@ -1,0 +1,24 @@
+{
+  "name": "oh-my-blender",
+  "version": "0.1.2",
+  "description": "Oh My Blender: discover 2D/3D motion tools, inspect projects, and run local Blender scripts.",
+  "author": {
+    "name": "Pandluto"
+  },
+  "homepage": "https://github.com/Pandluto/oh-my-blender",
+  "license": "GPL-3.0-or-later",
+  "mcpServers": {
+    "oh-my-blender": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const p=require('node:path'),root=process.argv[1]; require(p.join(p.isAbsolute(root) ? root : process.cwd(), 'bin/b2d.cjs'))",
+        "--",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--mcp"
+      ],
+      "cwd": "./"
+    }
+  },
+  "skills": "./agent/skills/"
+}
