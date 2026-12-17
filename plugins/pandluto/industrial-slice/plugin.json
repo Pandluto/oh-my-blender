@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/industrial-slice",
+  "display_name": "工业切片",
+  "category": "科技界面与扫描",
+  "legacy_ids": [
+    "industrial_slice"
+  ],
+  "version": "1.0.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "capabilities": [
+    {
+      "id": "setup_cam_ray_metal_world",
+      "name": "冷金属灯带棚",
+      "type": "layer",
+      "summary": "用单色数据条切开局部画面，也可以搭建金属灯带棚。",
+      "keywords": [
+        "工业切片",
+        "industrial_slice"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "apply_precision_bevel",
+      "name": "精密倒角",
+      "type": "layer",
+      "summary": "用单色数据条切开局部画面，也可以搭建金属灯带棚。",
+      "keywords": [
+        "工业切片",
+        "industrial_slice"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "create_3d_wire_frame",
+      "name": "三维参考线框",
+      "type": "layer",
+      "summary": "用单色数据条切开局部画面，也可以搭建金属灯带棚。",
+      "keywords": [
+        "工业切片",
+        "industrial_slice"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "compose_data_slices",
+      "name": "单色数据切片",
+      "type": "layer",
+      "summary": "用单色数据条切开局部画面，也可以搭建金属灯带棚。",
+      "keywords": [
+        "工业切片",
+        "industrial_slice"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "example": "example.py"
+    },
+    {
+      "id": "draw_code_marquee_bars",
+      "name": "代码跑马灯",
+      "type": "layer",
+      "summary": "用单色数据条切开局部画面，也可以搭建金属灯带棚。",
+      "keywords": [
+        "工业切片",
+        "industrial_slice"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array"
+    }
+  ],
+  "docs": "USAGE.md"
+}

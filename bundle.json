@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/instrument",
+  "version": "1.0.1",
+  "name": "科技界面与扫描",
+  "summary": "在画面上画刻度、叠单色数据条，或开一个局部扫描窗。",
+  "plugins": [
+    "pandluto/analytical-grid",
+    "pandluto/industrial-slice",
+    "pandluto/inspection-boxes"
+  ],
+  "digests": {
+    "pandluto/analytical-grid": "sha256:5b3ccd1f5068ce5c78c3d2ba1a8f049b1462a377689431bf47c0460ca09714bb",
+    "pandluto/industrial-slice": "sha256:dfc69ca2868eddb43a471f08c4fe2f4fb6e3526d2cb689b5a0aa32ed151096f4",
+    "pandluto/inspection-boxes": "sha256:78a9c4a6fa140f2abdef323885a6c4e3b012c58ad78c3bed1bdb626552e0296e"
+  }
+}

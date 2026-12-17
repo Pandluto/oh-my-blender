@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/analytical-grid",
+  "display_name": "测绘网格",
+  "category": "科技界面与扫描",
+  "legacy_ids": [
+    "analytical_grid"
+  ],
+  "version": "1.0.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "capabilities": [
+    {
+      "id": "render_ortho_local_grid",
+      "name": "正交刻度网格",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "example": "example.py"
+    },
+    {
+      "id": "build_topo_contour_field",
+      "name": "地形等高线",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array"
+    },
+    {
+      "id": "draw_negative_disc_anchor",
+      "name": "镂空圆形锚点",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array"
+    },
+    {
+      "id": "draw_wireframe_ridge",
+      "name": "线框山脊",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "preview": "preview.png"
+    },
+    {
+      "id": "draw_wireframe_cube",
+      "name": "透视立方体",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array"
+    },
+    {
+      "id": "draw_fui_node_callouts",
+      "name": "数据节点引线",
+      "type": "layer",
+      "summary": "绘制刻度与等高线，标出物体的结构和观测位置。",
+      "keywords": [
+        "测绘网格",
+        "analytical_grid"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array"
+    }
+  ],
+  "docs": "USAGE.md"
+}
