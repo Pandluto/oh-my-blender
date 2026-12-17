@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/scene-lighting",
+  "version": "1.1.0",
+  "name": "场景与布光",
+  "summary": "搭建高调摄影棚，用透明叠片、光谱色散和焦散设计布景。",
+  "plugins": [
+    "pandluto/chromatic-studio"
+  ],
+  "digests": {
+    "pandluto/chromatic-studio": "sha256:b433504abdcce76b61781119781284a8be860c505ac01458af49547f0e360637"
+  }
+}

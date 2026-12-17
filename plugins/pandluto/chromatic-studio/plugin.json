@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/chromatic-studio",
+  "display_name": "光谱摄影棚与焦散布光",
+  "category": "场景与布光",
+  "legacy_ids": [
+    "chromatic_studio"
+  ],
+  "version": "1.1.0",
+  "min_core": "0.1.0",
+  "entry": "__init__.py",
+  "capabilities": [
+    {
+      "id": "setup_highkey_caustic_studio",
+      "name": "高调焦散摄影棚",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "create_single_axis_spectrum",
+      "name": "单轴色散",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "create_moire_diamond_bar",
+      "name": "摩尔纹菱形条",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "create_acetate_slice_array",
+      "name": "透明叠片阵列",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "blender"
+      ],
+      "preview_mode": "scene"
+    },
+    {
+      "id": "apply_floor_caustic_wash",
+      "name": "地面焦散",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "preview": "preview.png"
+    },
+    {
+      "id": "draw_precision_1px_punct",
+      "name": "像素准星",
+      "type": "layer",
+      "summary": "搭建明亮棚景，叠加色散和精细准星。",
+      "keywords": [
+        "光谱摄影棚",
+        "chromatic_studio",
+        "灯光",
+        "lighting",
+        "studio",
+        "场景搭建"
+      ],
+      "runtime": [
+        "numpy"
+      ],
+      "preview_mode": "array",
+      "example": "example.py"
+    }
+  ],
+  "docs": "USAGE.md"
+}
