@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/2d-effects",
+  "version": "1.1.0",
+  "name": "2D 图像特效",
+  "summary": "处理二维图层的像素与透明度，调整纸张透光、墨线、渗墨、毛边和印刷质感。",
+  "plugins": [
+    "pandluto/trace-paper"
+  ],
+  "digests": {
+    "pandluto/trace-paper": "sha256:052c251bdd5b2501ced7703c2ed47781bb4d76570beb4a797a8c0984ac462b2d"
+  }
+}
