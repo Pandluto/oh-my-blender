@@ -11,6 +11,7 @@
 | 想做什么 | 从这里开始 |
 |---|---|
 | 用视频动作驱动 2D 角色 | [单目动捕研究与验证指南](studies/monocular-mocap.md) · 关键论文、关节修正、落脚与遮挡检查 |
+| 给风格化服装接实时布料 | [原生骨环实时布料适配思路与一图流](studies/realtime-cloth-bone-ring.md) · 路线证伪、依赖归因与 4 步复用清单 |
 | 新镜头需要自定义图形算法 | [先算一帧](reference/procedural/compute.md) · [公共数学与颜色](reference/procedural/primitives.md) · [接入 Blender](reference/procedural/bake.md) |
 | 安装、连接 Agent | [本机安装](install.md) · [CLI](cli.md) · [MCP](mcp.md) · [共享环境](reference/extensions/environment.md) |
 | 按意图找已有能力 | [能力检索](reference/extensions/discovery.md) · [按用途找文件](modules.md) · [技术速查](quick-reference.md) · [API](API.md) |

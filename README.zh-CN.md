@@ -74,6 +74,7 @@ claude plugin install oh-my-blender@oh-my-blender
 | 画仪表、扫描窗或搭摄影棚 | [界面与 HUD](docs/channels.md#ui-hud) · [场景与布光](docs/channels.md#scene-lighting) |
 | 找完整风格或学习原片 | [REION 风格套装](docs/channels.md#style-acid-editorial) · [《All These Nights》逐镜拆解](docs/studies/all-these-nights.md) |
 | 用单目视频动作驱动 2D 角色 | [单目动捕研究与验证指南](docs/studies/monocular-mocap.md)（纯文档调研，不含动捕代码） |
+| 给多岛风格化服装接实时布料 | [原生骨环实时布料适配思路与一图流](docs/studies/realtime-cloth-bone-ring.md)（纯思路调研，不含私有模型/脚本） |
 
 [全部源码目录](src/README.md) · [示例脚本](examples/README.md) · [频道选用与旧包迁移](docs/channels.md) · [按任务查文档](docs/README.md)
 
