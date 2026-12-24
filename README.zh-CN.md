@@ -74,6 +74,7 @@ claude plugin install oh-my-blender@oh-my-blender
 | 画仪表、扫描窗或搭摄影棚 | [界面与 HUD](docs/channels.md#ui-hud) · [场景与布光](docs/channels.md#scene-lighting) |
 | 找完整风格或学习原片 | [REION 风格套装](docs/channels.md#style-acid-editorial) · [《All These Nights》逐镜拆解](docs/studies/all-these-nights.md) |
 | 用单目视频动作驱动 2D 角色 | [单目动捕研究与验证指南](docs/studies/monocular-mocap.md)（纯文档调研，不含动捕代码） |
+| 复用动捕、面捕与双人复杂交互经验 | [动捕、面捕与双人复杂交互三栏工程经验](docs/studies/mocap-performance/README.md)（纯脱敏方法论文档，含关键词索引） |
 
 [全部源码目录](src/README.md) · [示例脚本](examples/README.md) · [频道选用与旧包迁移](docs/channels.md) · [按任务查文档](docs/README.md)
 

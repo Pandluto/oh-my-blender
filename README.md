@@ -72,6 +72,7 @@ You should see `compute.evaluate(fn, rgba, params, *, frame, frame_start, fps, p
 | Build an overlay or light a set | [UI and HUD](docs/channels.md#ui-hud) · [Scene lighting](docs/channels.md#scene-lighting) |
 | Apply a complete art direction or study a reference | [REION](docs/channels.md#style-acid-editorial) · [All These Nights breakdown](docs/studies/all-these-nights.md) |
 | Drive a 2D character from monocular video | [Monocular mocap research & verification guide](docs/studies/monocular-mocap.md) (study doc only) |
+| Apply mocap, facial capture & dual-character interaction practices | [Three-pillar mocap, facial & dual-interaction engineering playbook](docs/studies/mocap-performance/README.md) (study docs only) |
 
 [Source map](src/README.md) · [Runnable examples](examples/README.md) · [Optional packs and migration](docs/channels.md)
 
