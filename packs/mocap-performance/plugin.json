@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "pandluto/mocap-performance",
+  "display_name": "动捕、面捕与双人复杂交互算法包",
+  "category": "角色动捕与表演",
+  "version": "0.1.0",
+  "docs": "README.md",
+  "capabilities": [
+    {
+      "id": "early_monocular_mocap",
+      "name": "早期单目动捕清洗与接地检查",
+      "type": "technique",
+      "summary": "5 帧 MAD 尖跳剔除、按速度自适应滤波与脚底垂直穿地/切向滑移（footskate）分离验收。",
+      "keywords": ["mocap", "footskate", "MAD", "smoothing", "ground contact", "单目动捕", "接地"],
+      "runtime": ["python", "numpy"],
+      "example": "examples/three_pillar_demo.py"
+    },
+    {
+      "id": "facial_and_gaze_solver",
+      "name": "动捕与面捕：视线求解与分眼审计",
+      "type": "technique",
+      "summary": "眼眶局部归一化、切向探针视线解算、分眼覆盖率与漏测段报告、双眼睑高门控及 Kabsch 刚体配准。",
+      "keywords": ["gaze", "iris", "eye_report", "facial", "Kabsch", "面捕", "视线"],
+      "runtime": ["python", "numpy"],
+      "example": "examples/three_pillar_demo.py"
+    },
+    {
+      "id": "dual_character_interaction",
+      "name": "双人复杂交互与打斗求解",
+      "type": "workflow",
+      "summary": "30/24fps 独立拍剥离、Z-up 相机与二骨肘圆 IK、跨拍动态规划消歧、链状二次动态与双门验收。",
+      "keywords": ["timeline", "elbow_ik", "dp", "secondary_motion", "contact", "双人打斗", "复杂交互"],
+      "runtime": ["python", "numpy"],
+      "example": "examples/three_pillar_demo.py"
+    }
+  ]
+}
