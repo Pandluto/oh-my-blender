@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omb-mocap-performance"
+version = "0.1.0"
+description = "Pure-NumPy mocap cleaning, facial/gaze solving, and dual-character interaction algorithms for Oh My Blender."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+include = ["mocap_performance*"]
+
+[tool.setuptools.package-data]
+mocap_performance = ["codec.hlsli"]

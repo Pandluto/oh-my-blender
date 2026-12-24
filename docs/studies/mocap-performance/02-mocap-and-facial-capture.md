@@ -1,6 +1,6 @@
 # 第二栏：动捕与面捕（E-sheet 表演拆解、独立面捕、双眼注视与跨镜复核）
 
-[返回三栏总览](README.md) · [← 上一栏：早期单目动捕实验](01-early-monocular-mocap.md) · [下一栏：双人复杂交互与打斗 →](03-dual-character-complex-interaction.md)
+[返回三栏总览](README.md) · [← 上一栏：早期单目动捕实验](01-early-monocular-mocap.md) · [配套模块：`gaze.py` / `eye_report.py` / `facial_policy.py`](../../../packs/mocap-performance/README.md) · [下一栏：双人复杂交互与打斗 →](03-dual-character-complex-interaction.md)
 
 > 当全身大动作站稳之后，真正决定角色“像不像活人、有没有神态”的是**头颈朝向、双眼会聚、眼睑开合、口颌弧线以及头发/光照的同步归因**。本栏整理从单镜表演到跨镜复用的完整面捕与动捕协作方法论。
 

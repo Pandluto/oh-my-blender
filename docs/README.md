@@ -11,7 +11,7 @@
 | 想做什么 | 从这里开始 |
 |---|---|
 | 用视频动作驱动 2D 角色 | [单目动捕研究与验证指南](studies/monocular-mocap.md) · 关键论文、关节修正、落脚与遮挡检查 |
-| 沉淀动捕、面捕与双人复杂交互经验 | [三栏工程经验总览](studies/mocap-performance/README.md) · [01 早期单目动捕](studies/mocap-performance/01-early-monocular-mocap.md) · [02 动捕与面捕](studies/mocap-performance/02-mocap-and-facial-capture.md) · [03 双人复杂交互](studies/mocap-performance/03-dual-character-complex-interaction.md) |
+| 沉淀动捕、面捕与双人复杂交互经验 | [三栏工程经验总览](studies/mocap-performance/README.md) · [01 早期单目动捕](studies/mocap-performance/01-early-monocular-mocap.md) · [02 动捕与面捕](studies/mocap-performance/02-mocap-and-facial-capture.md) · [03 双人复杂交互](studies/mocap-performance/03-dual-character-complex-interaction.md) · [纯 NumPy 算法包](../packs/mocap-performance/README.md) |
 | 新镜头需要自定义图形算法 | [先算一帧](reference/procedural/compute.md) · [公共数学与颜色](reference/procedural/primitives.md) · [接入 Blender](reference/procedural/bake.md) |
 | 安装、连接 Agent | [本机安装](install.md) · [CLI](cli.md) · [MCP](mcp.md) · [共享环境](reference/extensions/environment.md) |
 | 按意图找已有能力 | [能力检索](reference/extensions/discovery.md) · [按用途找文件](modules.md) · [技术速查](quick-reference.md) · [API](API.md) |

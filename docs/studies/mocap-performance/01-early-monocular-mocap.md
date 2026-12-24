@@ -1,6 +1,6 @@
 # 第一栏：早期单目动捕实验（单目姿态提取、接地与证据观察）
 
-[返回三栏总览](README.md) · [延伸：单目动捕论文导读与 2D 最小验证](../monocular-mocap.md) · [下一栏：动捕与面捕 →](02-mocap-and-facial-capture.md)
+[返回三栏总览](README.md) · [延伸：单目动捕论文导读与 2D 最小验证](../monocular-mocap.md) · [配套纯 NumPy 模块：`mocap_clean.py`](../../../packs/mocap-performance/mocap_performance/mocap_clean.py) · [下一栏：动捕与面捕 →](02-mocap-and-facial-capture.md)
 
 > 本栏汇总早期单目视频动捕与原始动作重建实验的核心工程经验。论文选型表与 2D 图层最小验证步骤已在 [单目动捕研究与验证指南](../monocular-mocap.md) 中单独列出，本页聚焦**早期动捕最容易踩坑的物理判断、清洗步骤与证据观察方法**。
 
