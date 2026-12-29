@@ -971,7 +971,7 @@ def audit_blend(blend_path, *, scene_name=None, blender_exe=None, timeout=120, *
         "res = keyframe_check.audit_scene(sc, **kw); "
         f"open({out!r}, 'w', encoding='utf-8').write(json.dumps(res, ensure_ascii=False))"
     )
-    cmd = [str(exe), '-b', '--factory-startup', '--python-exit-code', '1', str(path), '--python-expr', expr]
+    cmd = [str(exe), '-b', '--factory-startup', '--disable-autoexec', '--python-exit-code', '1', str(path), '--python-expr', expr]
     try:
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
