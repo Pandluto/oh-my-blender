@@ -8,12 +8,13 @@ try:
     from .inspection import breakdown, check_viewed, mark_viewed
     from .assets import asset_check
     from .subjects import inspect_subjects
+    from ._track_predict import export_keyframes
 except ModuleNotFoundError as exc:
     if exc.name != "numpy":
         raise
     # A bare interpreter can still launch the CLI and discover the review venv.
 
-__all__ = ["ReviewFailed", "asset_check", "breakdown", "check_viewed", "inspect_subjects", "mark_viewed", "review", "track", "keyframes", "load_config", "register_measure", "DEFAULTS", "ReviewDependencyError"]
+__all__ = ["ReviewFailed", "asset_check", "breakdown", "check_viewed", "export_keyframes", "inspect_subjects", "mark_viewed", "review", "track", "keyframes", "load_config", "register_measure", "DEFAULTS", "ReviewDependencyError"]
 
 
 def __getattr__(name):

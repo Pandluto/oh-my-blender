@@ -157,6 +157,9 @@ class PaintCheck:
         return context if context_cc >= .45 else None
 
 
+PREDICT_SPACING = 6  # max frame spacing between history exposures and to the target frame
+
+
 class Element:
     def __init__(self, name, centre, template, spec):
         self.name, self.centre, self.tpl = name, centre, template
@@ -165,10 +168,40 @@ class Element:
         self.base = None
         self.spec = spec
         self.local_search = spec["signal"] == "highpass"
+        # Distinct accepted exposures in the current walk direction: (frame, log_scale, rot, x, y).
+        # walk() builds fresh Elements per direction, so history never crosses the anchor.
+        self.history = []
+        self.target_frame = None
 
     def gate(self):
         absolute = self.spec["absolute_cc"]
         return absolute if self.base is None else min(absolute, .8*self.base)
+
+    def predicted(self):
+        """Constant-velocity pose for target_frame from the last two accepted exposures, or None.
+
+        Only a starting guess: callers must still pass every full-resolution acceptance check."""
+        f = self.target_frame
+        if f is None or len(self.history) < 2:
+            return None
+        (f1, s1, r1, x1, y1), (f2, s2, r2, x2, y2) = self.history[-2:]
+        step, ahead = f2 - f1, f - f2
+        if step == 0 or ahead == 0 or step * ahead < 0:
+            return None
+        if abs(step) > PREDICT_SPACING or abs(ahead) > PREDICT_SPACING:
+            return None
+        k = ahead / step
+        row = dict(scale=math.exp(s2 + k*(s2-s1)), rot=r2 + k*(r2-r1),
+                   x=x2 + k*(x2-x1), y=y2 + k*(y2-y1))
+        mat = full_matrix(row, self.centre)
+        mat[:, 2] /= STEP
+        return mat
+
+    def differs_from_last(self, mat, tolerance=.75):
+        """True when mat moves a 200 px neighbourhood of the centre by more than tolerance full-res px."""
+        c = self.centre/STEP
+        probe = np.float32([c, c+[50, 0], c+[0, 50]])
+        return float(np.linalg.norm(mapped(mat, probe)-mapped(self.last, probe), axis=1).max())*STEP > tolerance
 
     def propose(self, data, anchor_features, current_features):
         name, tpl = self.name, self.tpl
@@ -197,6 +230,16 @@ class Element:
         flow = flow_fit(tpl,target,valid,self.last)
         if flow:
             add(flow[0],"anchor-lk",flow[1])
+        prediction = self.predicted()
+        if prediction is not None and self.differs_from_last(prediction):
+            # Velocity extrapolation only seeds the search. add() keeps the local basin
+            # limit for high-pass elements and measurement() applies the same gates.
+            add(prediction, "anchor-predict")
+            flow = flow_fit(tpl,target,valid,prediction)
+            if flow:
+                add(flow[0],"anchor-predict-lk",flow[1])
+        if not candidates:
+            return None
         if not self.local_search and max(c[0] for c in candidates) < .96:
             sift = sift_fit(anchor_features,current_features(),tpl,valid)
             if sift:
@@ -234,6 +277,13 @@ class Element:
     def remember(self, row, data, f):
         self.last = full_matrix(row,self.centre)
         self.last[:,2] /= STEP
+        if row.get("method") != "hold":
+            # Repeated exposures carry no new motion; keep only distinct ones.
+            rot = row["rot"]
+            if self.history:
+                prev = self.history[-1][2]
+                rot = prev + (rot-prev+180) % 360 - 180
+            self.history = (self.history + [(f, math.log(row["scale"]), rot, row["x"], row["y"])])[-3:]
         target, valid = data.inputs[self.name]
         mask = cv2.warpAffine(self.tpl.mask,self.last,target.shape[::-1],flags=cv2.INTER_NEAREST) & valid
         self.link = (Template(target,mask),f) if cv2.countNonZero(mask) >= 160 else None
@@ -332,6 +382,7 @@ def walk(order, read, anchor, masks, supports, specs, definitions):
         hold = last_image is not None and cv2.norm(im,last_image,cv2.NORM_INF) <= 1
         row = dict.fromkeys(specs)
         for name,element in elements.items():
+            element.target_frame = f
             previous = out[last_exposure][name] if hold else None
             row[name] = measurement(element, data, check, paints.get(name), previous, last_exposure,
                                     anchor_features, current_features, index == 0)
