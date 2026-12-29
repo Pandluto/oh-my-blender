@@ -209,3 +209,7 @@ The optional private backtest reads its manifest only when `BLENDER2DKITS_REVIEW
 `review.load_config(config=None)` deep-merges a dictionary or JSON file into a fresh copy of the defaults. For example, `{"motion":{"min_inliers":20}}` changes only that gate. Record threshold changes with their motivating shot. The NumPy-only path measures M1 and writes the sheets and difference maps. Missing requested cv2 dimensions appear as INCOMPLETE and make the review incomplete. The GIF writer uses Pillow or ffmpeg and records an unavailable encoder.
 
 `review.register_measure(name, fn)` adds a named dimension to subsequent calls, including `measures="all"`. The function receives `ctx.ids`, aligned uint8 RGB mappings `ctx.ref` and `ctx.proto`, selected `ctx.keyframes`, merged `ctx.config`, and `ctx.out`. Return `{"rows": [...], "flags": [...]}`. Each row has an integer frame and paired `ref_<metric>` and `proto_<metric>` fields. Flags carry `dim, frame, metric, ref, proto, threshold, msg`. Report insufficient evidence with an optional `skip` reason. CSV, charts and verdict entries are generated from the returned rows.
+
+## Many similar fragments
+
+See [multi-shard tracking](shards.md) for identity assignment, group easing and synthetic error bounds.
