@@ -2,8 +2,10 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 from ._cv import cv
+from .gate import ReviewFailed
 
 
 def dump(path, value):
@@ -47,8 +49,13 @@ class Shot:
         return (number-s["origin"])/s["fps"]
 
 
-def track(shot, out=None):
-    """Write a tracking packet for a shot JSON and return its summary dictionary."""
+def track(shot, out=None, gate=False):
+    """Write a tracking packet and return its summary.
+
+    By default the packet is a verdict-free triage for human review (summary["triage"], triage.json/md and
+    ORIGINAL-over-RECREATION sheets). gate=True or shot JSON gate.enforce=true additionally evaluates the
+    experimental gate (summary["gate"]) and raises ReviewFailed when it fails. The gate thresholds have not
+    been backtested against human review on approved recreations; do not use them to block delivery."""
     cv()
     from ._track_register import Frame, walk
     from ._track_report import report
@@ -74,15 +81,21 @@ def track(shot, out=None):
         results = list(pool.map(stream, config.streams))
     rows = {side: data for side,data,_ in results}
     centres = {n: np.array(np.nonzero(m)[::-1]).mean(axis=1).tolist() for n,m in config.masks.items()}
-    dump(output/"tracks.json", dict(anchor=config.cfg["anchor"], centres=centres,
-         gates={s:g for s,_,g in results}, streams=config.streams, **rows))
-    return report(config, output, rows, centres)
+    tracks_data = dict(anchor=config.cfg["anchor"], centres=centres,
+                       gates={s:g for s,_,g in results}, streams=config.streams, **rows)
+    dump(output/"tracks.json", tracks_data)
+    enforce = bool(gate or (config.cfg.get("gate") or {}).get("enforce", False))
+    summary = report(config, output, rows, centres, tracks_data=tracks_data, gate=enforce)
+    if enforce and not summary["gate"]["passed"]:
+        gate_info = dict(summary["gate"], status="FAIL")
+        raise ReviewFailed(SimpleNamespace(out=output, gate=gate_info, summary=summary))
+    return summary
 
 
 def command(opts):
     from ._track_report import preview, starter
     if opts["init"]:
-        if not opts["source"] or not opts["out"] or opts["shot"] or opts["masks"]:
+        if not opts["source"] or not opts["out"] or opts["shot"] or opts["masks"] or opts.get("gate"):
             raise ValueError("Use track --init --source DIR --out SHOT.json")
         starter(opts)
     else:
@@ -91,6 +104,8 @@ def command(opts):
         if opts["source"] or opts["recreation"] or opts["anchor"] is not None:
             raise ValueError("--source, --recreation and --anchor apply to --init; edit the shot JSON for tracking")
         if opts["masks"]:
+            if opts.get("gate"):
+                raise ValueError("--gate cannot be combined with --masks")
             shot = Shot(opts["shot"])
             out = Path(opts["out"]) if opts["out"] else shot.out
             out.mkdir(parents=True, exist_ok=True)
@@ -100,7 +115,9 @@ def command(opts):
             threads = backend.getNumThreads()
             try:
                 backend.setNumThreads(2)
-                track(opts["shot"], opts["out"])
+                track(opts["shot"], opts["out"], gate=bool(opts.get("gate", False)))
+            except ReviewFailed:
+                return 1
             finally:
                 backend.setNumThreads(threads)
     return 0

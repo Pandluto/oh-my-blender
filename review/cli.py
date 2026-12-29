@@ -35,6 +35,10 @@ def main(argv=None):
         args.add_argument("--out", help="Packet directory, or starter JSON with --init")
         args.add_argument("--init", action="store_true", help="Detect a sequence and write a starter shot")
         args.add_argument("--masks", action="store_true", help="Preview anchor masks only")
+        args.add_argument("--gate", action="store_true",
+                          help="Experimental: also evaluate pass/fail thresholds and exit 1 on failure. Not backtested "
+                               "against human review on approved recreations; do not use it to block delivery. "
+                               "Without it, track writes a verdict-free triage (triage.md) and exits 0")
         args.add_argument("--source", help="Source sequence directory for --init")
         args.add_argument("--recreation", help="Optional recreation directory for --init")
         args.add_argument("--source-fps", type=float, default=24)

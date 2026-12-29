@@ -182,3 +182,55 @@ def tile_sheet(cards, columns, path, shot):
         draw.text((x+4,y+height+8), title, font=face, fill=INK)
         draw.text((x+4,y+height+43), caption, font=small, fill=MUTED)
     canvas.save(path, quality=94, subsampling=0)
+
+
+ORIGINAL_INK, RECREATION_INK, MISSING_FILL = "#67d9ff", "#ffc45e", "#2b3440"
+
+
+def pair_sheet(items, path, shot, empty_text="No items"):
+    """Draw review rows. Every column stacks the ORIGINAL (top) above the RECREATION (bottom).
+
+    items: [dict(title=str, columns=[dict(top=(PIL image or None, label), bottom=(PIL image or None, label))])].
+    A None image draws a labelled placeholder (for example, no recreation stream).
+    Returns, per item, a list of columns with the top/bottom tile rectangles [x, y, w, h] in sheet pixels."""
+    face, small = font(shot, 21), font(shot, 17)
+    gap, title_h, label_h = 12, 42, 30
+    h, w = shot.anchor.shape[:2]
+    if not items:
+        canvas = Image.new("RGB", (TILE_WIDTH + 2*gap, 120), BG)
+        ImageDraw.Draw(canvas).text((gap, 45), empty_text, font=face, fill=INK)
+        canvas.save(path, quality=92, subsampling=0)
+        return []
+    ncol = max(len(item["columns"]) for item in items)
+    width = TILE_WIDTH if ncol == 1 else 480
+    th = max(1, round(width*h/w))
+    row_h = title_h + 2*(label_h + th) + gap
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    text_w = max(probe.textlength(item["title"], font=face) for item in items)
+    canvas = Image.new("RGB", (int(max(ncol*(width+gap) + gap, text_w + 2*gap)), len(items)*row_h + gap), BG)
+    draw = ImageDraw.Draw(canvas)
+    layout = []
+    for i, item in enumerate(items):
+        y0 = gap + i*row_h
+        draw.text((gap, y0 + 8), item["title"], font=face, fill=INK)
+        columns = []
+        for j, column in enumerate(item["columns"]):
+            x = gap + j*(width+gap)
+            rects = {}
+            for k, (role, ink) in enumerate((("top", ORIGINAL_INK), ("bottom", RECREATION_INK))):
+                picture, label = column[role]
+                ly = y0 + title_h + k*(label_h + th)
+                draw.rectangle((x, ly + 6, x + 5, ly + label_h - 6), fill=ink)
+                draw.text((x + 12, ly + 5), label, font=small, fill=ink)
+                ty = ly + label_h
+                if picture is None:
+                    draw.rectangle((x, ty, x + width - 1, ty + th - 1), fill=MISSING_FILL)
+                    draw.text((x + width/2, ty + th/2), column.get(role + "_missing", "not available"),
+                              font=small, fill=MUTED, anchor="mm")
+                else:
+                    canvas.paste(picture.resize((width, th)), (x, ty))
+                rects[role] = [x, ty, width, th]
+            columns.append(rects)
+        layout.append(columns)
+    canvas.save(path, quality=92, subsampling=0)
+    return layout
