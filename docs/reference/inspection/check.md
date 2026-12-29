@@ -118,6 +118,8 @@ while the actual layers or `.xform` pivots use broken chained `ease-out` curves 
   reference before changing curves.
 - Fixing an unintended kink: key the trajectory with `curve='smooth'`, or drive the layers from one shared motion (`shared_motion.drive`, `docs/reference/motion/shared_motion.md`).
 
+The background file audit starts Blender with `--disable-autoexec`. Drivers that require automatic Python execution can therefore differ from an interactive session. Use trusted files and check driver-dependent motion separately. The regression script builds its own scenes in a temporary directory.
+
 Use `blender2dkits.keyframe_check` to evaluate the real Blender F-Curves (`fc.evaluate(f)` across every object's resolved `hide_render`
 visible runs, including `anim.rig` `.xform` and `.parallax` empties, compatible with Blender 5.x layered/slotted Actions and legacy
 `action.fcurves`):
