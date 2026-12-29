@@ -2,6 +2,7 @@
 from .gate import ReviewFailed
 from .config import DEFAULTS, load_config
 from ._cv import ReviewDependencyError
+from .track import track  # Backend imports are deferred until measurement.
 try:
     from .keyframes import keyframes
     from .inspection import breakdown, check_viewed, mark_viewed
@@ -12,7 +13,7 @@ except ModuleNotFoundError as exc:
         raise
     # A bare interpreter can still launch the CLI and discover the review venv.
 
-__all__ = ["ReviewFailed", "asset_check", "breakdown", "check_viewed", "inspect_subjects", "mark_viewed", "review", "keyframes", "load_config", "register_measure", "DEFAULTS", "ReviewDependencyError"]
+__all__ = ["ReviewFailed", "asset_check", "breakdown", "check_viewed", "inspect_subjects", "mark_viewed", "review", "track", "keyframes", "load_config", "register_measure", "DEFAULTS", "ReviewDependencyError"]
 
 
 def __getattr__(name):

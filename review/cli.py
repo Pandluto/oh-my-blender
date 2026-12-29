@@ -25,11 +25,22 @@ def rect(value):
 
 def main(argv=None):
     args = argparse.ArgumentParser(description="Compare reference and prototype frame sequences",
-                               epilog="Other commands: subjects, breakdown, mark-viewed, reset-attempts, asset-check (use --help with each).")
+                               epilog="Other commands: track, subjects, breakdown, mark-viewed, reset-attempts, asset-check (use --help with each).")
     argv = list(sys.argv[1:] if argv is None else argv)
-    mode = argv[0] if argv and argv[0] in ("subjects","breakdown","asset-check","mark-viewed","reset-attempts") else "review"
+    mode = argv[0] if argv and argv[0] in ("track","subjects","breakdown","asset-check","mark-viewed","reset-attempts") else "review"
     params = argv if mode=="review" else argv[1:]
-    if mode=="reset-attempts":
+    if mode == "track":
+        args.description = "Measure element motion relative to a source anchor"
+        args.add_argument("shot", nargs="?", help="Shot JSON")
+        args.add_argument("--out", help="Packet directory, or starter JSON with --init")
+        args.add_argument("--init", action="store_true", help="Detect a sequence and write a starter shot")
+        args.add_argument("--masks", action="store_true", help="Preview anchor masks only")
+        args.add_argument("--source", help="Source sequence directory for --init")
+        args.add_argument("--recreation", help="Optional recreation directory for --init")
+        args.add_argument("--source-fps", type=float, default=24)
+        args.add_argument("--recreation-fps", type=float, default=60)
+        args.add_argument("--anchor", type=int, help="Override the sharpest frame for --init")
+    elif mode=="reset-attempts":
         args.add_argument("directory",nargs="?",default=".")
         args.add_argument("--pair",help="Ledger pair ID when several cycles are open")
         args.add_argument("--user-approved",required=True,metavar="REASON")
@@ -96,6 +107,9 @@ def execute(mode,opts,argv):
         print("Python 3.13+ with cv2 is required. Run python tools/review_env.py or set BLENDER2DKITS_REVIEW_PY.", file=sys.stderr)
         return 2
     try:
+        if mode == "track":
+            from blender2dkits.review.track import command
+            return command(opts)
         if mode=="subjects":
             from .subjects import inspect_subjects
             inspect_subjects(**opts)

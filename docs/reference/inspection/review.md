@@ -38,6 +38,99 @@ The reference battery writes a CSV and linked per-frame sheets for each family.
 
 Acknowledge the images actually inspected with `review.mark_viewed(out, [101, "101/0_0"])`, the CLI, or the equivalent list of strings in `coverage.json`. Each tile token uses its top-left x_y pixel coordinates. `review.check_viewed(out)` returns `ok` and missing tokens. The CLI check exits 1 until every required frame and tile is acknowledged. Acknowledgement records reviewer input.
 
+## Element tracking
+
+Measure how a selected part of a shot moves relative to one source frame. Each element gets its own uniform scale, rotation and centre position. Add a recreation to compare performances at different frame rates.
+
+### Quick start
+
+```sh
+python tools/review.py track --init --source reference/frames --recreation remake/frames --source-fps 24 --recreation-fps 60 --out shot.json
+python tools/review.py track shot.json --masks
+python tools/review.py track shot.json
+```
+
+Open `shot_frames_*.jpg` and choose a clear view of each element. The starter picks the frame with the highest grayscale Laplacian variance. Supply `--anchor 105` to choose the frame yourself. Sequence discovery uses the largest group of numbered PNG or JPEG filenames with a common prefix and suffix. The numbers must be consecutive. The contact sheets show every source frame in pages of 60.
+
+Edit the starter's centre rectangle or replace its element list. These examples use active-picture pixels and inclusive channel thresholds. The comments below describe the presets. Save plain JSON in the shot file.
+
+```jsonc
+[
+  // Light glyphs. Dilation includes their edges in the registration signal.
+  {"name": "caption", "label": "Title", "preset": "bright-text"},
+  // A faint pattern on a blue field. Restrict candidate poses to local motion.
+  {"name": "print", "label": "Printed pattern", "preset": "flat-texture", "rgb": {"b": [190,255], "r": [0,75]}},
+  // A rigid piece. A polygon keeps similar colours elsewhere out of the anchor mask.
+  {"name": "dial", "label": "Dial face", "preset": "object", "region": {"polygon": [[200,140],[350,150],[345,255],[192,241]]}}
+]
+```
+
+Open `shot_out/masks.jpg`. Check the coloured area, outline and pixel count against the intended element. Adjust the region or thresholds and repeat `--masks` until the outline fits. This reads just the anchor. Omit `--recreation` for source-only curves. Both tracking and mask preview accept `--out DIR`. The Python equivalent `review.track("shot.json", out="packet")` writes the same packet and returns the summary dictionary.
+
+### Shot schema
+
+```json
+{
+  "anchor": 105,
+  "source": {"directory": "reference/frames", "pattern": "F{:04d}.png", "range": [100,120], "fps": 24, "origin": 100},
+  "recreation": {"directory": "remake/frames", "pattern": "render_{frame:05d}.png", "range": [1,51], "fps": 60, "origin": 1},
+  "active_rows": [100,980],
+  "active_cols": [0,1920],
+  "output": "shot_out",
+  "compare_count": 3,
+  "masks": {
+    "blue": {"rgb": {"r": [0,75], "g": [95,195], "b": [190,255]}},
+    "panel": {"region": {"rect": [160,90,500,340]}},
+    "panel_clear": {"subtract": ["panel", {"dilate": ["caption",15]}]}
+  },
+  "elements": [
+    {"name": "caption", "label": "Title", "preset": "bright-text", "white_min": 241, "min_area": 32, "dilate": 15,
+     "audit_min": null, "audit_reason": "Eroded white stroke interiors are uniform."},
+    {"name": "print", "label": "Printed pattern", "preset": "flat-texture", "mask": "blue", "surface": "blue",
+     "sigma": 18, "absolute_cc": 0.50, "audit_min": 0.45},
+    {"name": "dial", "label": "Dial face", "preset": "object", "mask": "panel_clear",
+     "hsv": {"s": [0,60], "v": [55,150]}, "relative_area": 0.5}
+  ]
+}
+```
+
+Paths in the JSON are relative to the shot file. `range` includes both endpoints. Stream time in seconds is `(frame − origin) / fps`. The default origin is the first frame. The anchor number always selects a source image. Optional row and column crops use exclusive upper bounds and apply to both streams. Active pictures must have the same dimensions. Set `font` to a TrueType or OpenType file to choose the label font. For non-ASCII labels the report looks for a system CJK font and warns once if it must use the default.
+
+**Element masks.** Give each element a unique `name` and an optional display `label`. Use a preset, a primitive `mask`, or combine them. Element-level `region`, `rgb` and `hsv` intersect the selection before preset component filtering. A string in a rule references a named intermediate mask or an element's anchor mask. Forward references work. Names must be unique and references acyclic.
+
+| Rule | Meaning |
+|---|---|
+| `{"rgb":{"r":[120,255]}}`, `{"hsv":{"h":[30,65],"s":[70,255]}}` | Intersect the specified inclusive channel ranges. OpenCV hue runs from 0 to 179. Other channels run from 0 to 255. |
+| `{"min_channel":[241,255]}` | Select pixels whose lowest RGB channel is in range. |
+| `{"region":{"rect":[x,y,width,height]}}`, `{"region":{"polygon":[[x,y],...]}}` | Rectangle or filled polygon in anchor crop coordinates, measured from the upper left. |
+| `{"components":{"of":"paint","min_area":32,"relative_area":0.5}}` | Keep 8-connected components meeting both minima. Area is in full-resolution pixels. Relative area is a fraction of the largest component. |
+| `{"dilate":["ink",15]}`, `{"erode":["plate",5]}` | Apply a square kernel of the given width in full-resolution pixels. |
+| `{"and":["a","b"]}`, `{"or":["a","b"]}`, `{"subtract":["a","b"]}`, `{"not":"a"}`, `{"all":true}` | Intersection, union, difference, complement or the whole picture. |
+
+`bright-text` thresholds the minimum channel (default 241), keeps components of at least 32 px and dilates by 15 px for registration. It uses a continuous highlight response for proposals. `object` keeps the largest component of the supplied region or colour selection by default. Reduce `relative_area` to include smaller pieces. `flat-texture` selects a high-pass signal (default Gaussian sigma 25 px). Its RGB/HSV selection also identifies the visible surface in each frame. A region alone constrains only the anchor. Choose a region with texture throughout its interior.
+
+**Advanced registration controls.** `signal` accepts `gray` (default) or `highpass`. `support` overrides the footprint used for direct grayscale registration while the element mask continues to define the centre and audit interior. `visible` is a rule re-evaluated on each frame to exclude occluders from proposals. High-pass elements can specify a frame-local `surface` rule, a `min_surface_fraction` and an optional `paint_channel` (`r`, `g` or `b`) for an extra interior-motion proposal. `refine_footprint` enables full-resolution subpixel refinement, on by default for high-pass elements. `polish_translation` tries additional half- and quarter-pixel offsets. Enlarge a small feature's `support` if it supplies fewer than 160 usable half-resolution proposal pixels.
+
+### Acceptance and outputs
+
+Tracking walks outward from the exposure nearest the source anchor time in each stream. Optical flow, SIFT, the previous accepted pose, local frame links and directionally blurred templates propose transforms. Faint textures use a local search around the last accepted pose. Each candidate selected for output, including a repeated exposure, is checked on the real frame against the sharp anchor at the reported transform.
+
+The direct score is normalized correlation on the warped support. Each element starts with an absolute gate (0.75 for gray, 0.45 for high-pass). If the first processed exposure yields a positive direct score, the stream uses the smaller of the absolute gate and 0.8 times that score. This accommodates an element drawn somewhat differently in the recreation.
+
+The footprint check independently warps the anchor signal and element mask onto observed-frame pixels, erodes the mask by 7 px and correlates the two interiors. High-pass measurements also intersect the visible surface eroded by 15 px. Their direct and audit footprints coincide. Both correlations need at least `min_pixels` pixels (default 160) and nonzero variance. The default `audit_min` is 0.60 for gray and 0.45 for high-pass. Use `audit_min: null` with an `audit_reason` for flat interiors. The bright-text preset supplies that reason. The direct gate still applies.
+
+| Output | How to read it |
+|---|---|
+| `tracks.json` | Per-stream frame IDs and element names. Each measured row records scale relative to the anchor, clockwise image rotation in degrees, transformed mask centroid x/y in active-picture pixels, direct `cc`, `audit_cc`, final `method` and proposal `seed`. A JSON null is an unmeasured observation. Anchor centres, gates and stream timing are included. |
+| `summary.json` | Coverage counts per stream. For each element with a recreation, the number of aligned observations and median/maximum absolute differences in scale (100 times the difference in scale factors), wrapped rotation and Euclidean centre position. Empty comparisons have null statistics. |
+| `curves.png` | Each element has four panels. Blue dots show source observations. Shading marks unmeasured source exposures, gaps break the recreation line, and a vertical line marks the source anchor time. Both streams share padded axes. |
+| `overlay.jpg` | Warped anchor outlines on the lowest-scoring accepted frames and examples from holds or local/blur seeds. Each overview marks the adjacent 2x detail crop with a white rectangle. |
+| `compare.jpg` | Source above recreation at selected high-error times, each with its own measured outline. The sheet prioritizes different elements, spacing picks by at least 0.15 s. The summary retains the numerical worst moments. Ranking uses RMS displacement of the element's mask pixels between the two reported transforms, including zoom and rotation. Captions give scale, angle and centre errors. A fractional recreation time displays the nearest actual exposure. Generated for paired streams. |
+
+Comparison uses exact recreation observations or linear interpolation strictly between two adjacent measured recreation frames. Angles interpolate along the shorter arc. Missing observations remain null in the tracks. Coverage and the comparison count belong alongside the error numbers.
+
+A similarity fits in-plane translation, uniform scale and rotation. Perspective changes, deformation, independent motion inside a mask, redrawing and occlusion can drop coverage. Flat areas, repeated glyphs and overlapping textures can make the fit ambiguous even with high correlation. Use a distinctive anchor, inspect the mask and check the hardest overlays before interpreting a curve.
+
 ## Assets before compositing
 
 `review.asset_check(paths_or_arrays, config=None)` accepts a path, uint8 straight-alpha RGBA array or iterable of either. It returns an overall `ok` and per-input `index`, scores and triggered flags. Input order identifies the asset. The CLI can save the JSON and exits 1 when any asset flags.
