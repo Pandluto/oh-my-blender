@@ -1,18 +1,18 @@
 # 多视角校准与可选底色估计
 
-[返回 IPM](README.md) · [相机与点深度](ipm_scene/views.py) · [局部匹配](ipm_scene/matching.py) · [表面底色](ipm_scene/surfaces.py) · [复核](ipm_scene/audit.py)
+[返回 IPM](../README.md) · [相机与点深度](../algorithms/ipm_scene/views.py) · [局部匹配](../algorithms/ipm_scene/matching.py) · [表面底色](../algorithms/ipm_scene/surfaces.py) · [复核](../algorithms/ipm_scene/audit.py)
 
 从几张视角或焦距不同的静帧开始，先确定哪些观测属于同一个静止物体。把其中一台相机定为基准，沿主镜头射线求点深度，同时优化其他相机的位置、转角和焦距。结构测量可以到此为止。若要把多幅来源中的外观信息写回模型，再进行底色估计。
 
-依赖 Python 3.10 及以上、NumPy 和 SciPy。下例在本目录运行，无需 Blender 或外部素材。从仓库根目录运行 `python -I -B docs/studies/ipm/check.py` 可复核全部合成测试和原有参数化规则。
+依赖 Python 3.10 及以上、NumPy 和 SciPy。下例从仓库根目录运行，无需 Blender 或外部素材。用 `python -I -B IPM/tests/check.py` 复核全部合成测试和参数化规则。
 
 ## 例一　校准不同焦距的机位
 
-先用合成点生成已知的投影，随后给两个副镜头相同的起始焦距。最后八个点只用于复核。例中深度先验来自合成场景，实际可来自已知尺度和粗模。
+运行 [calibrate.py](../examples/calibrate.py) 时，先用合成点生成已知的投影，随后给两个副镜头相同的起始焦距。最后八个点只用于复核。例中深度先验来自合成场景，实际可来自已知尺度和粗模。
 
 ```python
 import numpy as np
-from ipm_scene import Camera, fit_views, reprojection_errors, summarize
+from IPM.algorithms.ipm_scene import Camera, fit_views, reprojection_errors, summarize
 
 def camera(x, yaw, fov):
     return Camera.from_yxz((960, 540), [x, 0, 0, yaw, 0, 0, fov])
@@ -40,7 +40,7 @@ for j in (1, 2):
 
 ## 例二　把底色写回表面
 
-[可运行的板面示例](tests/test_transfer.py)从两侧观察同一块板，模拟不同光强和相反方向的遮挡。中间点有两份来源，两侧各一份。将回算结果投到第三个视角，在该视角的同一批实体点上比较底色。
+[板面示例](../examples/transfer.py)从两侧观察同一块板，模拟不同光强和相反方向的遮挡。中间点有两份来源，两侧各一份。将回算结果投到第三个视角，在该视角的同一批实体点上比较底色。[对应测试](../tests/test_transfer.py)检查每个点的来源数、有效点数和颜色误差。
 
 1. 对每台相机准备 `Pass(camera, depth, surface, mask, observed, predicted)`。前三个缓冲是高 × 宽的正轴深度、跨视角一致的表面整数编号和可靠性遮罩。表面 0 表示背景，遮罩 0 表示排除，1 表示可信。颜色为高 × 宽 × 3 的浮点线性 RGB。观测与预测必须共用画幅、裁切和曝光约定。
 2. `predicted` 是粗模按初始材质和估计光照渲染的画面。对每个采样点的四个相邻像素，先核对表面编号、遮罩和深度，再融合观测与预测的颜色比。分开限制亮度和色度修正，避免极端比值主导。

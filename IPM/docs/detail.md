@@ -19,4 +19,4 @@
 | D13 | 金属有一条白边。先比较邻面亮度和不同角度的表现，再决定来自裸露基材、镜面反射还是发光 | 分层材质 Layered Materials、空间变化反射率 SVBRDF |
 | D14 | 两种模型正面都像。保留多个剖面候选，用未参与拟合的遮挡点、侧视或相邻帧淘汰错误解释 | 分析合成法 Analysis by Synthesis、重投影误差 Reprojection Error |
 
-[夹环与重复件计算示例](README.md)
+[夹环与重复件计算示例](../examples/geometry.py) · [返回 IPM](../README.md)

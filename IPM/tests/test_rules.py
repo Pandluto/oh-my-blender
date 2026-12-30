@@ -1,7 +1,7 @@
-"""Run with python docs/studies/ipm/test_rules.py from the checkout."""
+"""Run with python -m unittest IPM.tests.test_rules from the checkout."""
 import unittest
 import numpy as np
-from rules import fit_bays, collar_apothem
+from IPM.algorithms.rules import fit_bays, collar_apothem
 
 
 class TestRules(unittest.TestCase):

@@ -9,6 +9,14 @@
 <br/>
 
 <p>
+  <a href="./IPM/README.md"><strong>IPM · Inverse Procedural Modeling</strong></a> ·
+  <a href="./IPM/algorithms/">Algorithms</a> ·
+  <a href="./IPM/examples/">Examples</a> ·
+  <a href="./IPM/tests/">Tests</a> ·
+  <a href="./IPM/docs/">Methods</a>
+</p>
+
+<p>
   <a href="./README.zh-CN.md"><strong>简体中文</strong></a> ·
   <a href="./docs/agent-plugins.md"><strong>Install for Codex or Claude Code</strong></a> ·
   <a href="./AGENTS.md"><strong>Agent instructions</strong></a> ·

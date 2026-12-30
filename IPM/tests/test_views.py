@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from ipm_scene import Camera, fit_views, match_patch, check_holdout, summarize, reprojection_errors
+from IPM.algorithms.ipm_scene import Camera, fit_views, match_patch, check_holdout, summarize, reprojection_errors
 
 
 class Patches(unittest.TestCase):

@@ -9,6 +9,14 @@
 <br/>
 
 <p>
+  <a href="./IPM/README.md"><strong>IPM · 逆向程序化建模</strong></a> ·
+  <a href="./IPM/algorithms/">算法源码</a> ·
+  <a href="./IPM/examples/">运行示例</a> ·
+  <a href="./IPM/tests/">测试</a> ·
+  <a href="./IPM/docs/">方法说明</a>
+</p>
+
+<p>
   <a href="./README.md"><strong>English</strong></a> ·
   <a href="./docs/agent-plugins.zh-CN.md"><strong>安装到 Codex 或 Claude Code</strong></a> ·
   <a href="./AGENTS.md"><strong>Agent 统一规则</strong></a> ·

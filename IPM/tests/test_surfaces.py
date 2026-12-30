@@ -2,7 +2,7 @@ from dataclasses import replace
 import unittest
 import numpy as np
 
-from ipm_scene import Camera, Pass, bake_points, color_drift, summarize
+from IPM.algorithms.ipm_scene import Camera, Pass, bake_points, color_drift, summarize
 
 
 class Surfaces(unittest.TestCase):
