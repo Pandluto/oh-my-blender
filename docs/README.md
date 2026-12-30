@@ -10,7 +10,7 @@
 
 | 想做什么 | 从这里开始 |
 |---|---|
-| 从参考图反推可编辑的建模规则 | [逆向程序化建模](studies/ipm/README.md) · 场地、单体、装配与参数化示例 |
+| 从参考图反推可编辑的建模规则 | [逆向程序化建模](studies/ipm/README.md) · 场地、单体、装配与参数化示例 · [多视角校准与表面底色](studies/ipm/multiview.md) |
 | 用视频动作驱动 2D 角色 | [单目动捕研究与验证指南](studies/monocular-mocap.md) · 关键论文、关节修正、落脚与遮挡检查 |
 | 新镜头需要自定义图形算法 | [先算一帧](reference/procedural/compute.md) · [公共数学与颜色](reference/procedural/primitives.md) · [接入 Blender](reference/procedural/bake.md) |
 | 安装、连接 Agent | [本机安装](install.md) · [CLI](cli.md) · [MCP](mcp.md) · [共享环境](reference/extensions/environment.md) |
